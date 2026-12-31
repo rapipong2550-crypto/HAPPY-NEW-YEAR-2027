@@ -12,8 +12,11 @@ function showToast(message) {
 function openLetter() {
   isOpen = !isOpen;
   stage.classList.toggle('open', isOpen);
-  openButton.innerHTML = isOpen ? '<span>✉</span> ปิดจดหมาย <b>↙</b>' : '<span>✉</span> เปิดจดหมาย <b>↗</b>';
-  if (isOpen) document.getElementById('letter').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  openButton.setAttribute('aria-expanded', String(isOpen));
+  openButton.innerHTML = isOpen
+    ? '<span>✉</span> ปิดซองจดหมาย <b>↙</b>'
+    : '<span>✉</span> เปิดซองจดหมาย <b>↗</b>';
+  showToast(isOpen ? 'เปิดซองจดหมายแล้ว' : 'ปิดซองจดหมายแล้ว');
 }
 openButton.addEventListener('click', openLetter);
 
@@ -47,4 +50,8 @@ document.querySelectorAll('.nav-link').forEach(link => {
     document.querySelectorAll('.nav-link').forEach(item => item.classList.remove('active'));
     link.classList.add('active');
   });
+});
+// The envelope can also be clicked directly to toggle its opening animation.
+stage.addEventListener('click', (event) => {
+  if (event.target.closest('.envelope')) openLetter();
 });
